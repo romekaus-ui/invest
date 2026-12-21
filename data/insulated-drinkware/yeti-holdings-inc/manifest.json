@@ -23,7 +23,7 @@
   "company": "YETI Holdings, Inc.",
   "company_slug": "yeti-holdings-inc",
   "coverage_method": "collected/None claimed (unavailable basis), route apify, sort recent",
-  "coverage_ratio": 0.0198,
+  "coverage_ratio": 0.0248,
   "group_id": "insulated-drinkware",
   "live_collection": {
     "any_sort_verified": true,
@@ -31,9 +31,9 @@
     "cadence_days": 7,
     "cadence_declared_at": "2026-10-13T11:45:32Z",
     "collector_version": "d1-collect-v1",
-    "last_batch_id": "b-68b362d403",
-    "last_collected_at": "2026-12-07T07:56:03Z",
-    "n_batches": 9,
+    "last_batch_id": "b-7119cb3695",
+    "last_collected_at": "2026-12-21T07:01:13Z",
+    "n_batches": 11,
     "review_date_precision": "day",
     "review_id_schemes": [
       "amazon_review_id",
