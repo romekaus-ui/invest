@@ -1434,3 +1434,15 @@ floor that broke the signal.
 
 No buy, sell, hold, target, position size or allocation follows, here or anywhere else
 (CORE-PROMPT §1.1, prereg §7).
+
+## 2026-12-25 — Correction: the Traeger backtest used the wrong tone column
+
+The 2026-10-21 backtest computed S1 and S2 from `tone_mean`. The prereg defines them on
+`tone_within`. Recomputed by `results/backtest_traeger_corrected.py` on the same 15
+quarters: **S1 8/15, S2 7/15**, against 10/15 for always-negative; Spearman +0.21
+(p = 0.46) and +0.06 (p = 0.83).
+
+Still no evidence of a signal. Withdrawn: the 5/15 and 6/15 hit rates, the 1st and 4th
+percentile claims, and the post-hoc negative association (-0.51, -0.54) that motivated a
+secondary test in the v2 draft. `prereg/traeger-tone-v1.md` is unchanged and the held-out
+count stays at 0 evaluable points of 8.

@@ -22,6 +22,13 @@ not a result, and this document exists to test it on data the author has not spe
 appear in any confirmatory analysis here, under any specification. They may appear only
 in §3's lag estimation, which touches no revenue figure.
 
+**Correction, 2026-12-25.** The v1 figures above were computed on `tone_mean`, not the
+`tone_within` that v1 specifies. On the specified signal S1 is 8/15 and S2 7/15, with
+Spearman +0.21 (p = 0.46) and +0.06 (p = 0.83). The negative association that motivated
+declared secondary 1 in §4 is therefore not present in v1's signal. Before freezing, that
+secondary needs a new reason or removal, and §4's `tone(Q)` must name the exact
+`aggregate.py` column it means.
+
 ## 1. Hypothesis
 
 > Within a company, the quarter-over-quarter move in its customer-review tone is

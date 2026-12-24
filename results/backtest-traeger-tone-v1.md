@@ -1,5 +1,20 @@
 # Backtest — Traeger review tone vs revenue surprise, FY2021Q2–FY2026Q1
 
+> **CORRECTED 2026-12-25. The figures below did not test S1 or S2 as defined.** The script
+> used `tone_mean`; the prereg defines both on `tone_within`. Recomputed with
+> `results/backtest_traeger_corrected.py` over the same 15 quarters:
+>
+> | | hits | always-negative | P(null >= observed) | Spearman rho (p) |
+> |---|---|---|---|---|
+> | S1 | **8/15** | 10/15 | 0.58 | +0.21 (0.46) |
+> | S2 | **7/15** | 10/15 | 0.82 | +0.06 (0.83) |
+>
+> Neither beats the baseline and neither separates from the null, so there is still no
+> evidence of a signal. But the 33% and 40% hit rates, the 1st and 4th percentiles and the
+> "opposite more often than chance" reading are withdrawn: they belong to a different
+> construction. With 15 quarters this is an absence of evidence, not proof of no effect.
+> The original text is kept below as the record.
+
 **This is a backtest, not a test of `prereg/traeger-tone-v1.md`.**
 That prereg (sha256 `fa1f375d98a2ba9c…`) covers **FY2026Q3 onward** and is untouched by
 this document. Every quarter below was scored by an author who had already seen its
