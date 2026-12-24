@@ -1446,3 +1446,16 @@ Still no evidence of a signal. Withdrawn: the 5/15 and 6/15 hit rates, the 1st a
 percentile claims, and the post-hoc negative association (-0.51, -0.54) that motivated a
 secondary test in the v2 draft. `prereg/traeger-tone-v1.md` is unchanged and the held-out
 count stays at 0 evaluable points of 8.
+
+## 2026-12-25 — v2 draft: tone column named, one-sided negative test removed
+
+`prereg/panel-tone-v2.md` (still a draft, not frozen):
+
+- The tone input is now the `signal` column of `quarters.csv`, exactly as `aggregate.py`
+  writes it. `tone_mean` may not be substituted.
+- The one-sided negative test is gone. It rested on a pattern produced by the wrong
+  column. The primary test stays two-sided. Specifications remain 6, now itemised.
+
+Consequence: a non-blank `signal` needs six consecutive quarters above the review floor.
+The panel counts of 2026-10-26 (386, then 203 after the concentration gate) required only
+five, so they overstate the testable quarters and need recounting before freezing.

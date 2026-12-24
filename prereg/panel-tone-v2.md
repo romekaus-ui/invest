@@ -8,26 +8,19 @@ separate, already-weakened document.
 
 ## 0. What the author has seen, stated first
 
-The v1 hypothesis — that a fall in Traeger's review tone precedes a worse revenue
-surprise — **failed** (`results/backtest-traeger-tone-v1.md`): 5/15 and 6/15 against a
-66.7% base rate, both specifications in the bottom tail of their shuffled-date null.
+The v1 hypothesis was backtested on Traeger over 15 quarters whose revenue the author had
+already seen (`results/backtest-traeger-tone-v1.md`). On the signal v1 specifies, S1 hit
+8/15 and S2 7/15 against 10/15 for always guessing negative, with Spearman +0.21
+(p = 0.46) and +0.06 (p = 0.83). That is no evidence of a signal, and too few quarters to
+rule one out.
 
-Looking further, post-hoc, the continuous association on those same 15 quarters was
-**negative and moderately strong** — Spearman −0.51 (S1) and −0.54 (S2), permutation
-p = 0.051 and 0.043. That was found after the sign test failed, among at least four
-looks across two specifications, with every outcome already known. It is a hypothesis,
-not a result, and this document exists to test it on data the author has not spent.
+An earlier version of that backtest used the wrong column, `tone_mean`, and showed a
+negative association (−0.51 and −0.54). The author saw those figures too. They are not a
+result for v1's signal and nothing in this document rests on them.
 
 **Therefore Traeger and Weber are excluded from the test set.** Their quarters cannot
 appear in any confirmatory analysis here, under any specification. They may appear only
 in §3's lag estimation, which touches no revenue figure.
-
-**Correction, 2026-12-25.** The v1 figures above were computed on `tone_mean`, not the
-`tone_within` that v1 specifies. On the specified signal S1 is 8/15 and S2 7/15, with
-Spearman +0.21 (p = 0.46) and +0.06 (p = 0.83). The negative association that motivated
-declared secondary 1 in §4 is therefore not present in v1's signal. Before freezing, that
-secondary needs a new reason or removal, and §4's `tone(Q)` must name the exact
-`aggregate.py` column it means.
 
 ## 1. Hypothesis
 
@@ -35,10 +28,8 @@ secondary needs a new reason or removal, and §4's `tone(Q)` must name the exact
 > rank-associated with that quarter's reported revenue surprise against a seasonal
 > naive expectation, and the association has a consistent sign across companies.
 
-**The direction is not asserted.** The primary test is **two-sided**. The v1 backtest
-suggests a negative sign, but it suggests it from spent data, and promoting that to a
-one-sided hypothesis would be the re-specification §5 of v1 exists to forbid. The
-negative direction is recorded as a declared secondary (§4) and counted as a test.
+**The direction is not asserted.** The primary test is **two-sided** and no one-sided test
+is declared in either direction. The corrected v1 backtest gives no reason to expect one.
 
 Falsified if the pooled association does not separate from the company-permutation null
 in §4.
@@ -118,11 +109,22 @@ that a wide spread exists; it does not pin its shape.
 ## 4. Signal, endpoint and analysis
 
 ```
-tone_move(Q)   = tone(Q+L) − mean(tone, four quarters before Q+L)
+tone_move(Q)   = signal(Q+L)                        # quarters.csv column `signal`
 expected_rev(Q)= revenue(Q−4)                       # seasonal random walk, unchanged
 surprise(Q)    = reported_revenue(Q) − expected_rev(Q)
 surprise_pct(Q)= surprise(Q) / |expected_rev(Q)|    # scale-free, required for pooling
 ```
+
+**The tone input is the `signal` column of `quarters.csv`, read as written by
+`aggregate.py`.** It is `tone_within(Q) − baseline_prior4(Q)`, where `baseline_prior4` is
+the mean of `tone_within` over the four quarters before. It is never recomputed in the
+analysis script, and `tone_mean` is never substituted for it, including where `signal` is
+blank. This is the construction v1 fixed, and CORE-PROMPT §7 allows only the within
+component to feed the signal; it was not chosen by comparing results.
+
+A blank `signal` means the quarter is not testable. Because `tone_within` is itself a
+change between two adjacent quarters, a non-blank `signal` needs **six consecutive
+quarters** at or above the review floor: Q and the five before it.
 
 Tone comes from rubric **v1** scored by **`claude-haiku-4-5-20251001`** at temperature
 0 — the pairing calibrated at quadratic-weighted kappa **0.811**, adjacent agreement
@@ -137,18 +139,19 @@ differences cannot create the association. Two-sided. Significance from a
 company independently*, which preserves each company's own autocorrelation and seasonal
 shape. A plain pooled shuffle would overstate significance and is not used.
 
-**Declared secondary tests, counted.** `specifications_tested = 6` (four below, each at L=0 and L=1 where applicable):
+**Declared tests, counted.** `specifications_tested = 6`: the primary test and secondaries
+1 and 2 below, each at L=0 and L=1. Secondary 3 is a robustness check on the primary, not
+a further specification.
 
-1. the one-sided negative direction the v1 backtest suggests;
-2. the peer-relative construction (S2 in v1), where a group has a second reachable member;
-3. the sign-agreement test v1 used, reported **beside its base rate**, retained only so
+1. the peer-relative construction (S2 in v1), where a group has a second reachable member;
+2. the sign-agreement test v1 used, reported **beside its base rate**, retained only so
    the two documents are comparable;
-4. leave-one-company-out: the primary statistic recomputed four times, each omitting one
+3. leave-one-company-out: the primary statistic recomputed four times, each omitting one
    company. **An association that survives only with one particular company present is
    reported as a single-company finding, not a panel result.**
 
-All four are reported whichever way they fall. Multiplicity is acknowledged rather than
-corrected away: with four looks, a single p near 0.05 is not evidence, and the report
+All are reported whichever way they fall. Multiplicity is acknowledged rather than
+corrected away: with six specifications, a single p near 0.05 is not evidence, and the report
 says so in those words.
 
 ## 5. What would count, decided now
@@ -178,8 +181,8 @@ result therefore means "no strong effect here", never "no effect".
 4. **YETI's route is partial after 2022** per the coverage measurement, so its recent
    quarters may thin or vanish. Reported, not patched.
 5. **Discounting as a non-predictive mechanism.** A promotional quarter can raise review
-   tone (buyers got a bargain) while revenue falls — producing the v1 negative
-   correlation with no forecasting content. This design **cannot** distinguish that from
+   tone (buyers got a bargain) while revenue falls — producing a negative
+   association with no forecasting content. This design **cannot** distinguish that from
    a real leading indicator. Doing so needs price or promotion data the project does not
    have, and that limitation is reported with any positive result.
 6. **Purchase dates are smeared, not lagged** — the §3 measurement's real finding, and
