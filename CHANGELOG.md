@@ -1488,3 +1488,15 @@ Limits: product families are not declared yet, and a declared set may hold fewer
 than the 40 entries read here. Revenue is the October pull, so any later filing is
 missing. In 16 of the 188, the quarter's revenue is known only from a later filing's
 prior-year comparison. No review was scored.
+
+## 2026-12-25 — v2 draft: seven companies, 186 quarters, circular-shift null
+
+`prereg/panel-tone-v2.md` (still a draft): the original four companies are replaced by the
+seven that pass both depth and concentration. WD-40 is left out at 2 usable quarters. YETI
+goes out on concentration and because its reviews had already been scored in an earlier run,
+which the old draft did not notice.
+
+The chance comparison is now a within-company circular shift. On synthetic tone
+(`data/_route-tests/null_method_check.py`) the old free shuffle called 0-1% significant at
+a nominal 5% and missed more real links; the shift called 4-5%. The old method was too
+strict, not too lenient. No review of the seven has been scored.

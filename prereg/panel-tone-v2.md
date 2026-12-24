@@ -22,6 +22,11 @@ result for v1's signal and nothing in this document rests on them.
 appear in any confirmatory analysis here, under any specification. They may appear only
 in §3's lag estimation, which touches no revenue figure.
 
+**Seen for the seven companies in §2:** their review volumes by quarter, their most-reviewed
+product names, their reported revenue histories, and the public fact of BowFlex's Chapter 11.
+**Not seen:** any review scored for tone. No tone figure exists for any of the seven as of
+2026-12-25. Membership was decided on review depth and revenue concentration only.
+
 ## 1. Hypothesis
 
 > Within a company, the quarter-over-quarter move in its customer-review tone is
@@ -31,33 +36,49 @@ in §3's lag estimation, which touches no revenue figure.
 **The direction is not asserted.** The primary test is **two-sided** and no one-sided test
 is declared in either direction. The corrected v1 backtest gives no reason to expect one.
 
-Falsified if the pooled association does not separate from the company-permutation null
+Falsified if the pooled association does not separate from the within-company shift null
 in §4.
 
 ## 2. The test set, frozen before collection
 
-| | |
+| company | usable quarters, L=0 | L=1 | share of revenue the measured line covers |
+|---|---|---|---|
+| BowFlex (formerly Nautilus) | 46 | 47 | 1.00 |
+| e.l.f. Beauty | 37 | 38 | 1.00 |
+| The Simply Good Foods Company (Quest and Atkins pooled) | 28 | 28 | 0.885 |
+| Purple Innovation | 26 | 26 | 1.00 |
+| Garmin (Fitness and Outdoor) | 22 | 23 | 0.609 |
+| Olaplex | 15 | 16 | 1.00 |
+| Hamilton Beach Brands | 12 | 13 | 1.00 |
+| **total** | **186** | **191** | |
+
+Quarters are from `data/_route-tests/usable-quarters/`, shares from
+`data/_route-tests/concentration-gate-2026-10-26.json`.
+
+| excluded | why |
 |---|---|
-| Companies | **BellRing Brands (BRBR), The Simply Good Foods Co (SMPL), YETI Holdings (YETI), Turtle Beach (TBCH)** |
-| Excluded, spent | Traeger (COOK), Weber |
-| Excluded, no revenue | Weber, Red Bull, Bose, Trove/Owala, Pacific Market International |
-| Excluded, unreachable | Celsius, Monster, Logitech, Corsair, Sonos, Helen of Troy |
+| Traeger, Weber | spent (§0) |
+| YETI | 0.581, under the 0.60 concentration floor; its reviews were also already scored |
+| Toro, Peloton, Spectrum Brands, Cricut | under the concentration floor |
+| GoPro, Honest Company | their filings' notes do not show the share |
+| WD-40 | 2 usable quarters, too few to show a pattern within a company |
+| SharkNinja, Solo Brands | too few usable quarters |
+| BellRing Brands, Turtle Beach | never put through the depth recount or the concentration check |
 
 Membership is fixed by this document. A company is **not** added after collection
 begins, and a company whose collection disappoints is **not** dropped — it is reported
 with whatever quarters it yields, or reported as yielding none. Both failure modes are
-how a four-company panel becomes a one-company panel by accident.
+how a seven-company panel becomes a one-company panel by accident.
 
-Each company's reviews come from the brand-hosted display API recorded for it in
-`data/_route-tests/brand-widget-routes-2026-10-15.json`. Product families are selected
+Each company's reviews come from its brand-hosted Bazaarvoice display API, using the
+deployments named in `data/_route-tests/usable_quarters.py`. Product families are selected
 by the §1 rule in `CONTRACTS.md` — catalogue breadth, before any review is scored —
 and the selection is written into `groups/` and hashed before scoring runs.
 
-**Expected size, to be measured not assumed:** each company has roughly 15–28 quarters
-where review depth and an EDGAR revenue vintage both exist (SMPL public since 2017,
-YETI since 2018, BRBR since 2019, TBCH longest). The panel is therefore expected to
-land near **60–100 company-quarters**. If it lands below 40, the test is reported as
-underpowered and no verdict is spoken.
+**Expected size: up to 186 company-quarters at L=0 and 191 at L=1.** The count read up to
+40 catalogue entries per brand, and the declared product families may hold fewer reviews,
+so it is re-run on the declared families before freezing. If the scored panel lands below
+40, the test is reported as underpowered and no verdict is spoken.
 
 ## 3. Quarter alignment, settled before the outcome is touched
 
@@ -135,18 +156,37 @@ Quarters under **30 text-bearing reviews** are excluded, as in v1.
 **Primary test.** Rank-correlate `tone_move` with `surprise_pct` across all
 company-quarters, after demeaning both within company so that cross-company level
 differences cannot create the association. Two-sided. Significance from a
-**company-permutation null**: 10,000 replicates permuting quarter labels *within each
-company independently*, which preserves each company's own autocorrelation and seasonal
-shape. A plain pooled shuffle would overstate significance and is not used.
+**within-company circular shift**: in each of 10,000 replicates, every company's tone
+series is rotated by its own random number of positions along its usable quarters, wrapping
+at the end, while its revenue series stays put. The p-value is
+(1 + replicates at least as extreme) / (1 + 10,000).
+
+An earlier draft shuffled quarters freely within a company and claimed that preserved
+autocorrelation. It does not. Checked on random tone against the panel's real surprise
+series (`data/_route-tests/null_method_check.py`, 800 runs per row, nominal 5%):
+
+| | free shuffle | circular shift |
+|---|---|---|
+| no link, tone unrelated quarter to quarter | 0.000 | 0.039 |
+| no link, tone persists | 0.009 | 0.039 |
+| no link, tone persists and is half shared across companies | 0.011 | 0.051 |
+| true link, r = 0.15 | 0.403 | 0.564 |
+| true link, r = 0.20 | 0.716 | 0.839 |
+| true link, r = 0.25 | 0.904 | 0.946 |
+
+The free shuffle is far too strict here and misses real links; the shift stays close to
+5%. The method was chosen on synthetic tone, before any tone existed for these companies.
 
 **Declared tests, counted.** `specifications_tested = 6`: the primary test and secondaries
 1 and 2 below, each at L=0 and L=1. Secondary 3 is a robustness check on the primary, not
 a further specification.
 
-1. the peer-relative construction (S2 in v1), where a group has a second reachable member;
+1. the peer-relative construction (S2 in v1), where a group has a second reachable member.
+   No peer is declared for any of the seven yet. If none is by the freeze, this test is
+   removed and `specifications_tested` becomes 4;
 2. the sign-agreement test v1 used, reported **beside its base rate**, retained only so
    the two documents are comparable;
-3. leave-one-company-out: the primary statistic recomputed four times, each omitting one
+3. leave-one-company-out: the primary statistic recomputed seven times, each omitting one
    company. **An association that survives only with one particular company present is
    reported as a single-company finding, not a panel result.**
 
@@ -163,23 +203,27 @@ says so in those words.
 | separation, surviving leave-one-out, sign consistent | **the strongest thing this project can produce from history**, and still not a verdict — it licenses an out-of-sample test, nothing more |
 | fewer than 40 company-quarters | underpowered; measurements published, no verdict |
 
-**Power, stated honestly.** At ~80 observations clustered in four companies, the
-effective sample is well below 80. This design can detect a strong association
-(|rho| ≳ 0.4) and **cannot** rule out a weak real one (|rho| ≈ 0.15–0.2). A null
-result therefore means "no strong effect here", never "no effect".
+**Power, stated honestly.** In the synthetic check in §4 a true within-company link of
+r = 0.20 is found about 84% of the time and r = 0.15 about 56%. Those are best cases: they
+assume tone lines up with the right quarter and use every counted quarter, and confound 6
+says real purchase dates are smeared. A null result therefore means "no moderate link
+found here", never "no effect".
 
 ## 6. Confounds, declared now
 
-1. **Four companies is n=4.** A sign consistent across four firms in three categories is
-   much weaker than the same across forty, and the leave-one-out test exists because of it.
+1. **Seven companies is n=7, and unevenly so.** BowFlex, e.l.f. and Simply Good Foods supply
+   111 of the 186 quarters (60%), and BowFlex's revenue ends in 2023Q4. The leave-one-out
+   test exists because of it.
 2. **Brand-moderated reviews.** Every route is a platform the company itself administers,
    with most reason to remove negative reviews when tone would otherwise fall. The
    Traeger deletion test found 0% absent across four sources; that is one company.
-3. **Revenue coverage is unquantified for all four.** The share of each company's revenue
-   these product families represent has never been measured. No series here may be read
-   as a view of a whole company.
-4. **YETI's route is partial after 2022** per the coverage measurement, so its recent
-   quarters may thin or vanish. Reported, not patched.
+3. **Coverage is known for the product line, not for the products.** §2's shares describe
+   the line the reviews belong to. How much of it the declared families represent has not
+   been measured. Garmin clears the floor by under one point, and its share spans two of
+   five segments.
+4. **Shared shocks.** The panel spans 2020–2022, when several of these companies' sales and
+   buyers moved together. The shift treats companies as independent. The half-shared row in
+   §4 shows no inflation when tone is shared, but only for that synthetic case.
 5. **Discounting as a non-predictive mechanism.** A promotional quarter can raise review
    tone (buyers got a bargain) while revenue falls — producing a negative
    association with no forecasting content. This design **cannot** distinguish that from
@@ -200,8 +244,9 @@ result therefore means "no strong effect here", never "no effect".
 This document is frozen only when all of the following are true, in this order:
 
 1. §3's lag measurement has run and **L is written in above**;
-2. the product families for all four companies are declared and hashed in `groups/`;
-3. **no review from any of the four has been scored**;
+2. the product families for all seven companies are declared and hashed in `groups/`, and
+   the usable-quarter count is re-run on them and written into §2;
+3. **no review from any of the seven has been scored**;
 4. the file's sha256 is recorded in `CHANGELOG.md`.
 
 Then collection runs, then scoring, then the analysis **once**.
