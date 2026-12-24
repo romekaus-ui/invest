@@ -1459,3 +1459,32 @@ count stays at 0 evaluable points of 8.
 Consequence: a non-blank `signal` needs six consecutive quarters above the review floor.
 The panel counts of 2026-10-26 (386, then 203 after the concentration gate) required only
 five, so they overstate the testable quarters and need recounting before freezing.
+
+## 2026-12-25 — Panel recount: 188 usable quarters at L=0, 192 at L=1
+
+`data/_route-tests/usable_quarters.py`, results in `data/_route-tests/usable-quarters/`.
+Replaces the 203 of 2026-10-26, which it differs from in four ways: `signal` needs six
+consecutive quarters above the floor, not five; review ids are counted rather than
+estimated from sampled dates; up to 40 catalogue entries are read per brand, not 20; and
+Simply Good Foods is one company with one revenue series, where Quest and Atkins had been
+counted as two sets of observations.
+
+| company | 2026-10-26 | L=0 | L=1 |
+|---|---|---|---|
+| BowFlex | 47 | 46 | 47 |
+| e.l.f. | 27 | 37 | 38 |
+| Simply Good Foods | 40 | 28 | 28 |
+| Purple | 26 | 26 | 26 |
+| Garmin | 21 | 22 | 23 |
+| Olaplex | 17 | 15 | 16 |
+| Hamilton Beach | 13 | 12 | 13 |
+| WD-40 | 12 | 2 | 1 |
+| total | 203 | 188 | 192 |
+
+WD-40 was checked against a full read of its 55-entry catalogue: no quarter changed side
+of the floor. Its reviews arrive in bursts with thin quarters between.
+
+Limits: product families are not declared yet, and a declared set may hold fewer reviews
+than the 40 entries read here. Revenue is the October pull, so any later filing is
+missing. In 16 of the 188, the quarter's revenue is known only from a later filing's
+prior-year comparison. No review was scored.
